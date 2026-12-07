@@ -8,7 +8,10 @@
 .loading[hidden]{display:none}.loading{position:fixed;inset:0;z-index:8;display:grid;place-items:center;background:#a9b8b5;color:#263b39;text-align:center;padding:24px}.loading p{font:600 16px system-ui;margin:0 0 12px}.loading button{display:none;border:0;border-radius:6px;padding:10px 18px;background:#276b60;color:#fff;font:600 15px system-ui;cursor:pointer}.loading.slow button{display:inline-block}
 #next-game{position:absolute;inset:auto 0 max(14px,env(safe-area-inset-bottom));margin:auto}
 @media(max-width:520px){.word{top:auto;bottom:112px}.hint{top:72px;bottom:auto}}
-</style></head>
+</style>
+  <link rel="stylesheet" href="../../assets/measurement.css?v=1">
+  <script type="module" src="../../assets/measurement.js?v=1"></script>
+</head>
 <body><div id="loading" class="loading" role="status"><div><p id="loadingText">Loading...</p><button onclick="location.reload()">Try again</button></div></div><script>setTimeout(function(){var x=document.getElementById("loading");if(x&&!x.hidden){document.getElementById("loadingText").textContent="Still loading? Try again or open in your browser.";x.classList.add("slow")}},18000)</script><main id="stage" aria-label="Wash the Pig"></main><header class="header"><a class="brand" href="../../">PlayPop lobby</a><div class="controls"><button id="rotate" title="旋转" aria-label="旋转" aria-pressed="false">⟳</button><button id="sound" title="声音" aria-label="声音">♪</button><select id="lang" aria-label="Language"><option value="zh">中文</option><option value="en">English</option><option value="ja">日本語</option><option value="ko">한국어</option></select></div></header><div class="word"><strong id="word">小猪</strong><span id="translation">pig</span></div><div class="hint" id="hint">单指滑动冲洗 · 双指拖动旋转、张合缩放</div>
 <aside id="next-game" class="playpop-next" lang="en" aria-labelledby="upNext" hidden>
   <img src="./cover.webp" alt="" loading="lazy">
