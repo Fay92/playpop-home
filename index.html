@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5edff">
+  <meta name="description" content="Discover original mini games you can play right in your browser.">
+  <title>PlayPop — Instant Mini Games</title>
+  <link rel="icon" href="./assets/favicon.webp" type="image/webp">
+  <link rel="stylesheet" href="./assets/lobby.css">
+  <script type="module" src="./assets/lobby.js"></script>
+</head>
+<body>
+  <main id="home">
+    <header>
+      <a class="logo" href="#home" aria-label="PlayPop home">🎮 Play<span>Pop</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#games">Games</a>
+        <a href="#trending">Trending</a>
+      </nav>
+      <input type="search" id="search" placeholder="Search games" aria-label="Search games">
+      <button type="button" id="random">⚄ Play Random</button>
+    </header>
+
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="intro">
+        <small id="hero-feature"></small>
+        <h1 id="hero-title">Fun Mini Games<br>Play Anytime!</h1>
+        <p>Relax, have fun, and discover<br>your next favorite game.</p>
+        <a class="button pink" id="hero-play" href="#games"><span aria-hidden="true">▶</span> Play Now</a>
+      </div>
+      <div class="hero-art"><img id="hero-cover" width="1248" height="832" fetchpriority="high" alt=""></div>
+    </section>
+
+    <section id="trending" aria-labelledby="featured-title">
+      <div class="heading">
+        <h2 id="featured-title">🔥 Featured Games</h2>
+        <a href="#games">View All <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="grid" id="featured"></div>
+    </section>
+
+    <section id="games" aria-labelledby="games-title">
+      <div class="heading">
+        <h2 id="games-title">🎮 More Games</h2>
+        <div id="filters" role="group" aria-label="Filter games"></div>
+      </div>
+      <div class="grid" id="all"></div>
+      <p id="empty-results" role="status" hidden>No games match your search.</p>
+      <noscript><p>Enable JavaScript to view the game library and play.</p></noscript>
+    </section>
+
+    <footer>© PlayPop · Relax and play.</footer>
+  </main>
+</body>
+</html>

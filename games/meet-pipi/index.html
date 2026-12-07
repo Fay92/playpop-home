@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ead0b6">
+  <meta name="description" content="Meet Pipi, PlayPop’s ginger tabby. Turn the view, find her favorite places for a scratch, and listen to her react.">
+  <title>Meet Pipi — PlayPop</title>
+  <link rel="icon" href="../../assets/favicon.webp" type="image/webp">
+  <link rel="preload" href="./pipi-loading-shy.webp" as="image" fetchpriority="high">
+  <link rel="preload" href="./pipi-tabby.glb.gz" as="fetch" crossorigin>
+  <link rel="preload" href="./soft-hand.mesh" as="fetch" crossorigin>
+  <link rel="stylesheet" href="../../assets/shared.css">
+  <link rel="stylesheet" href="../../assets/speaker.css">
+  <link rel="stylesheet" href="./game.css?v=66">
+  <link rel="stylesheet" href="../../assets/next-game.css?v=4">
+</head>
+<body>
+<main class="cat-shell">
+  <h1 class="visually-hidden" data-zh="摸摸皮皮">Meet Pipi</h1>
+
+  <div class="cat-stage" aria-busy="true">
+    <canvas id="pipi-board" tabindex="-1" aria-label="Pipi’s 3D petting area" data-zh-label="皮皮的 3D 互动区" aria-describedby="controls"></canvas>
+    <div id="satisfaction" role="progressbar" aria-label="Pipi’s happiness" data-zh-label="皮皮的满足度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <svg viewBox="0 0 32 32" aria-hidden="true" fill="currentColor">
+        <ellipse cx="6" cy="13" rx="3" ry="4.2" transform="rotate(-24 6 13)"/>
+        <ellipse cx="12.5" cy="7.5" rx="3" ry="4.3"/>
+        <ellipse cx="20" cy="7.5" rx="3" ry="4.3"/>
+        <ellipse cx="26" cy="13" rx="3" ry="4.2" transform="rotate(24 26 13)"/>
+        <path d="M16 14c-4 0-10 7-10 11 0 6 7 2 10 2s10 4 10-2c0-4-6-11-10-11Z"/>
+      </svg>
+      <span class="rainbow-track"></span>
+      <span class="percent">0%</span>
+    </div>
+    <aside id="next-game" class="playpop-next" lang="en" aria-labelledby="happy-title" hidden>
+      <img src="./cover.webp" alt="" loading="lazy">
+      <strong class="next-logo">Play<span>Pop</span></strong>
+      <h2 id="happy-title">Pipi’s happy!</h2>
+      <a class="next-lobby" href="../../" aria-label="Back to lobby">
+        <strong>Back to lobby</strong>
+        <small>Play again &amp; share in <span class="next-timer" role="timer">5s</span></small>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+      </a>
+      <button class="next-close" type="button" aria-label="Keep petting Pipi" hidden>×</button>
+    </aside>
+    <div id="pet-hearts" aria-hidden="true"></div>
+    <div id="reticle" aria-hidden="true" hidden></div>
+    <p id="scene-error" role="status" data-zh="这个浏览器暂时无法打开 3D 场景。请刷新或换用支持 WebGL 2 的浏览器。" hidden>This browser could not open the 3D scene. Reload or try a browser with WebGL 2.</p>
+    <div class="entry-cover">
+      <div class="pipi-loading">
+        <img class="loading-cat" src="./pipi-loading-shy.webp" width="518" height="720" alt="" fetchpriority="high">
+        <div class="loading-meter" role="progressbar" aria-labelledby="loading-label" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0">
+          <span id="loading-label" data-zh="加载中…">Loading…</span>
+        </div>
+      </div>
+    </div>
+    <p id="reaction" class="visually-hidden" role="status" data-reaction="idle"></p>
+  </div>
+
+  <header class="cat-header">
+    <a href="../../" class="scene-button game-home" data-zh="返回大厅">PlayPop lobby</a>
+    <div class="cat-controls">
+      <button type="button" id="sound" class="scene-button sound-toggle" aria-pressed="true" aria-label="Pipi sounds" data-zh-label="皮皮的声音" disabled>
+        <span class="speaker-icon" aria-hidden="true"><span class="speaker-waves"></span></span>
+      </button>
+      <details id="settings">
+        <summary class="scene-button" aria-label="Settings" data-zh-label="设置">
+          <span class="gear-icon" aria-hidden="true">⚙︎</span>
+        </summary>
+        <div class="settings-panel">
+          <label class="settings-language">
+            <span data-zh="语言">Language</span>
+            <select id="language">
+              <option value="en" lang="en">English</option>
+              <option value="zh-CN" lang="zh-CN">简体中文</option>
+            </select>
+          </label>
+          <div class="comfort">
+            <label for="comfort" data-zh="放松度">Comfort</label>
+            <progress id="comfort" max="100" value="88"></progress>
+          </div>
+          <div id="controls">
+            <p class="desktop" data-zh="左键抚摸，右键拖动旋转，滚轮缩放。方向键瞄准，空格抚摸，Q 和 E 旋转，+ 和 − 缩放。">Left-drag to pet, right-drag to turn, scroll to zoom. Arrow keys aim, Space pets, Q and E turn, + and − zoom.</p>
+            <p class="mobile" data-zh="单指抚摸，双指拖动旋转，捏合缩放。">One finger pets Pipi. Two fingers turn the view. Pinch to zoom.</p>
+          </div>
+          <a class="credits" href="./sound-credits.txt" target="_blank" rel="noopener" data-zh="音效署名">Audio credits</a>
+        </div>
+      </details>
+    </div>
+  </header>
+</main>
+<script type="module" src="./game.js?v=67" onerror="document.getElementById('scene-error').hidden=false"></script>
+</body>
+</html>
