@@ -1,4 +1,4 @@
-import*as h from"../../assets/vendor/three/three.module.min.js";import{catPoseShader as J}from"./cat-motion.js?v=28e80fef4cf0";const Q=1.65,Y=`
+import*as h from"../../assets/vendor/three/three.module.min.js";import{catPoseShader as J}from"./cat-motion.js?v=22c18c8b71d2";const Q=1.65,Y=`
   uniform float squintAmount, cheekAmount;
   float lidAt(vec3 photoPosition){
     vec2 eyeSize = vec2(.119,.091);
