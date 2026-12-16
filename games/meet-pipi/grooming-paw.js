@@ -1,4 +1,4 @@
-import{forelegFur as ae}from"./foreleg-fur.js?v=ac0d892fdea8";import{createQuadruped as ne}from"./quadruped.js?v=ac0d892fdea8";import{BufferGeometry as re,DoubleSide as ce,Float32BufferAttribute as Ut,MathUtils as Xt,Mesh as Qt,MeshStandardMaterial as le,Vector3 as m,Vector4 as Jt}from"../../assets/vendor/three/three.module.min.js";const{lerp:Z,smoothstep:t}=Xt,Pt=.485,Kt=.897,l=64,C=30,at=9,$t=22,kt=Kt-.23,At=(C+at)*l,ie=`
+import{forelegFur as ae}from"./foreleg-fur.js?v=cb65a73df3a5";import{createQuadruped as ne}from"./quadruped.js?v=cb65a73df3a5";import{BufferGeometry as re,DoubleSide as ce,Float32BufferAttribute as Ut,MathUtils as Xt,Mesh as Qt,MeshStandardMaterial as le,Vector3 as m,Vector4 as Jt}from"../../assets/vendor/three/three.module.min.js";const{lerp:Z,smoothstep:t}=Xt,Pt=.485,Kt=.897,l=64,C=30,at=9,$t=22,kt=Kt-.23,At=(C+at)*l,ie=`
   vec3 shoulderFur(vec3 light,vec3 p,vec4 root,vec4 elbow,float rest,sampler2D fibres){
     if(root.w<=0.)return light;
     vec3 d=p-root.xyz,axis=elbow.xyz-root.xyz;
