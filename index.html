@@ -7,11 +7,11 @@
   <meta name="description" content="Discover original mini games you can play right in your browser.">
   <title data-zh="PlayPop 小游戏大厅">PlayPop — Instant Mini Games</title>
   <link rel="icon" href="./assets/favicon.webp" type="image/webp">
-  <link rel="stylesheet" href="./assets/lobby.css?v=cb2a0068d4db">
-  <link rel="stylesheet" href="./assets/site-info.css?v=cb2a0068d4db">
-  <script type="module" src="./assets/lobby.js?v=cb2a0068d4db"></script>
-  <link rel="stylesheet" href="./assets/measurement.css?v=cb2a0068d4db">
-  <script type="module" src="./assets/measurement.js?v=cb2a0068d4db"></script>
+  <link rel="stylesheet" href="./assets/lobby.css?v=28e80fef4cf0">
+  <link rel="stylesheet" href="./assets/site-info.css?v=28e80fef4cf0">
+  <script type="module" src="./assets/lobby.js?v=28e80fef4cf0"></script>
+  <link rel="stylesheet" href="./assets/measurement.css?v=28e80fef4cf0">
+  <script type="module" src="./assets/measurement.js?v=28e80fef4cf0"></script>
 </head>
 <body>
   <main id="home">
@@ -21,6 +21,7 @@
         <a href="#home" data-zh="首页">Home</a>
         <a href="#games" data-zh="游戏">Games</a>
         <a href="#trending" data-zh="热门">Trending</a>
+        <button type="button" id="feedback-open" aria-haspopup="dialog" aria-controls="feedback" data-zh="意见反馈">Feedback</button>
       </nav>
       <button type="button" id="search-toggle" aria-controls="search" aria-expanded="false" aria-label="Search games" data-zh-label="搜索游戏">
         <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
@@ -97,6 +98,40 @@
       <noscript><p>Enable JavaScript to view the game library and play.</p></noscript>
     </section>
   </main>
+  <dialog id="feedback" aria-labelledby="feedback-title" aria-describedby="feedback-description">
+    <form method="dialog"><button id="feedback-close" aria-label="Close" data-zh-label="关闭">×</button></form>
+    <svg width="72" height="52" viewBox="0 0 88 64" aria-hidden="true">
+      <g transform="rotate(-8 44 32)">
+        <path fill="#7544e8" d="M14 23 40 5q4-3 8 0l26 18v30q0 5-5 5H19q-5 0-5-5Z"/>
+        <rect x="21" y="11" width="46" height="39" rx="5" fill="white"/>
+        <path fill="#ff3981" d="M44 34c-3-3-10-7-10-12a5.6 5.6 0 0 1 10-3 5.6 5.6 0 0 1 10 3c0 5-7 9-10 12"/>
+        <path fill="#b799ff" d="M14 23 44 42 74 23v30q0 5-5 5H19q-5 0-5-5Z"/>
+        <path fill="#9765ff" d="M15 56 40 37q4-3 8 0l25 19q-1 2-5 2H20q-4 0-5-2"/>
+      </g>
+      <path fill="#ffba39" d="m9 9 2 6 6 2-6 2-2 6-2-6-6-2 6-2Z"/>
+      <path fill="#ff659e" d="m82 35 1.5 4.5L88 41l-4.5 1.5L82 47l-1.5-4.5L76 41l4.5-1.5Z"/>
+    </svg>
+    <h2 id="feedback-title" data-zh="意见反馈">Feedback</h2>
+    <p id="feedback-description" data-zh="想玩什么新游戏？哪里还可以更好？">What should we make or improve next?</p>
+    <form id="feedback-form" method="post" enctype="multipart/form-data" action="/api/feedback">
+      <fieldset>
+        <textarea id="feedback-message" name="message" required maxlength="1000" rows="4" aria-label="Your feedback" data-zh-label="反馈内容" placeholder="Share an idea or tell us about a problem…"></textarea>
+        <input id="feedback-file" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+        <button id="feedback-attach" type="button">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="1.5"/><path d="m4 17 4-4 3 3 5-6 5 6"/>
+          </svg>
+          <span data-zh="上传截图（选填）">Add screenshot (optional)</span>
+        </button>
+        <div id="feedback-preview" hidden>
+          <img alt="Screenshot preview" width="56" height="56">
+          <button type="button" id="feedback-remove" data-zh="移除截图">Remove screenshot</button>
+        </div>
+        <button type="submit" id="feedback-send" class="pink" data-zh="发送">Send</button>
+      </fieldset>
+    </form>
+    <p id="feedback-status" role="status"></p>
+  </dialog>
   <footer class="site-footer" id="site-footer">
     <nav aria-label="Site information" data-zh-label="网站信息">
       <a href="./about/" data-zh="关于我们">About</a>
