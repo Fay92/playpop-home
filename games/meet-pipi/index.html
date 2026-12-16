@@ -10,12 +10,14 @@
   <link rel="preload" href="./pipi-loading-shy.webp" as="image" fetchpriority="high">
   <link rel="preload" href="./pipi-tabby.glb.gz" as="fetch" crossorigin>
   <link rel="preload" href="./soft-hand.mesh" as="fetch" crossorigin>
-  <link rel="stylesheet" href="../../assets/shared.css">
-  <link rel="stylesheet" href="../../assets/speaker.css">
-  <link rel="stylesheet" href="./game.css?v=66">
-  <link rel="stylesheet" href="../../assets/next-game.css?v=4">
-  <link rel="stylesheet" href="../../assets/measurement.css?v=1">
-  <script type="module" src="../../assets/measurement.js?v=gaRounds2"></script>
+  <link rel="modulepreload" href="../../assets/vendor/three/three.core.min.js">
+  <link rel="modulepreload" href="../../assets/vendor/three/three.module.min.js">
+  <link rel="stylesheet" href="../../assets/shared.css?v=ac0d892fdea8">
+  <link rel="stylesheet" href="../../assets/speaker.css?v=ac0d892fdea8">
+  <link rel="stylesheet" href="./game.css?v=ac0d892fdea8">
+  <link rel="stylesheet" href="../../assets/next-game.css?v=ac0d892fdea8">
+  <link rel="stylesheet" href="../../assets/measurement.css?v=ac0d892fdea8">
+  <script type="module" src="../../assets/measurement.js?v=ac0d892fdea8"></script>
 </head>
 <body>
 <main class="cat-shell">
@@ -23,7 +25,8 @@
 
   <div class="cat-stage" aria-busy="true">
     <canvas id="pipi-board" tabindex="-1" aria-label="Pipi’s 3D petting area" data-zh-label="皮皮的 3D 互动区" aria-describedby="controls"></canvas>
-    <div id="satisfaction" role="progressbar" aria-label="Pipi’s happiness" data-zh-label="皮皮的满足度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <div class="happiness-rail">
+    <div id="satisfaction" role="progressbar" aria-label="Pipi’s comfort" data-zh-label="皮皮的舒适度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
       <svg viewBox="0 0 32 32" aria-hidden="true" fill="currentColor">
         <ellipse cx="6" cy="13" rx="3" ry="4.2" transform="rotate(-24 6 13)"/>
         <ellipse cx="12.5" cy="7.5" rx="3" ry="4.3"/>
@@ -34,17 +37,9 @@
       <span class="rainbow-track"></span>
       <span class="percent">0%</span>
     </div>
-    <aside id="next-game" class="playpop-next" lang="en" aria-labelledby="happy-title" hidden>
-      <img src="./cover.webp" alt="" loading="lazy">
-      <strong class="next-logo">Play<span>Pop</span></strong>
-      <h2 id="happy-title">Pipi’s happy!</h2>
-      <a class="next-lobby" href="../../" aria-label="Back to lobby">
-        <strong>Back to lobby</strong>
-        <small>Play again &amp; share in <span class="next-timer" role="timer">5s</span></small>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
-      </a>
-      <button class="next-close" type="button" aria-label="Keep petting Pipi" hidden>×</button>
-    </aside>
+    <button type="button" id="view-result" aria-controls="next-game" hidden><span data-zh="看成绩">Results</span></button>
+    </div>
+    <aside id="next-game" class="playpop-next" lang="en" aria-label="Round result" hidden></aside>
     <div id="pet-hearts" aria-hidden="true"></div>
     <div id="reticle" aria-hidden="true" hidden></div>
     <p id="scene-error" role="status" data-zh="这个浏览器暂时无法打开 3D 场景。请刷新或换用支持 WebGL 2 的浏览器。" hidden>This browser could not open the 3D scene. Reload or try a browser with WebGL 2.</p>
@@ -57,11 +52,18 @@
       </div>
     </div>
     <p id="reaction" class="visually-hidden" role="status" data-reaction="idle"></p>
+    <p id="play-reply" role="status" hidden></p>
   </div>
 
   <header class="cat-header">
     <a href="../../" class="scene-button game-home" data-zh="返回大厅">PlayPop lobby</a>
     <div class="cat-controls">
+      <button type="button" id="camera" class="scene-button" aria-label="Take a photo" data-zh-label="拍照" aria-haspopup="dialog" disabled>
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+          <path d="M3 6.5h3.5L8.4 4h7.2l1.9 2.5H21a1 1 0 0 1 1 1V18a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7.5a1 1 0 0 1 1-1Z"/>
+          <circle cx="12" cy="13" r="4"/><circle cx="18.7" cy="9.6" r=".35"/>
+        </svg>
+      </button>
       <button type="button" id="sound" class="scene-button sound-toggle" aria-pressed="true" aria-label="Pipi sounds" data-zh-label="皮皮的声音" disabled>
         <span class="speaker-icon" aria-hidden="true"><span class="speaker-waves"></span></span>
       </button>
@@ -78,11 +80,12 @@
             </select>
           </label>
           <div class="comfort">
-            <label for="comfort" data-zh="放松度">Comfort</label>
+            <label for="comfort" data-zh="当前心情">Mood</label>
             <progress id="comfort" max="100" value="88"></progress>
           </div>
           <div id="controls">
-            <p class="desktop" data-zh="左键抚摸，右键拖动旋转，滚轮缩放。方向键瞄准，空格抚摸，Q 和 E 旋转，+ 和 − 缩放。">Left-drag to pet, right-drag to turn, scroll to zoom. Arrow keys aim, Space pets, Q and E turn, + and − zoom.</p>
+            <p data-zh="轻点、长按或慢慢抚摸。舒适度满了，皮皮会伸个懒腰，坐好后还可以继续摸。">Tap, hold or stroke slowly. At 100%, Pipi stretches and sits back up for more pets.</p>
+            <p class="desktop" data-zh="左键抚摸，右键拖动旋转，滚轮缩放。方向键瞄准，空格抚摸，Q 和 E 旋转。">Left-drag to pet, right-drag to turn, scroll to zoom. Arrow keys aim, Space pets, Q and E turn.</p>
             <p class="mobile" data-zh="单指抚摸，双指拖动旋转，捏合缩放。">One finger pets Pipi. Two fingers turn the view. Pinch to zoom.</p>
           </div>
           <a class="credits" href="./sound-credits.txt" target="_blank" rel="noopener" data-zh="音效署名">Audio credits</a>
@@ -90,7 +93,21 @@
       </details>
     </div>
   </header>
+  <dialog id="photo" aria-labelledby="photo-title">
+    <div class="photo-heading">
+      <strong id="photo-title" data-zh="和皮皮的这一刻">A moment with Pipi</strong>
+      <button type="button" class="scene-button" aria-label="Close photo" data-zh-label="关闭照片" autofocus>×</button>
+    </div>
+    <img alt="Pipi" hidden>
+    <div class="photo-actions">
+      <a download hidden data-zh="保存照片">Save photo</a>
+      <button type="button" disabled data-zh="分享">Share</button>
+    </div>
+    <p role="status"></p>
+    <textarea readonly hidden aria-label="Share link" data-zh-label="分享链接"></textarea>
+  </dialog>
 </main>
-<script type="module" src="./game.js?v=gaRounds1" onerror="document.getElementById('scene-error').hidden=false"></script>
+<script src="../../assets/game-load.js?v=ac0d892fdea8"></script>
+  <script type="module" data-game-entry src="./game.js?v=ac0d892fdea8"></script>
 </body>
 </html>

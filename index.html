@@ -5,55 +5,106 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5edff">
   <meta name="description" content="Discover original mini games you can play right in your browser.">
-  <title>PlayPop — Instant Mini Games</title>
+  <title data-zh="PlayPop 小游戏大厅">PlayPop — Instant Mini Games</title>
   <link rel="icon" href="./assets/favicon.webp" type="image/webp">
-  <link rel="stylesheet" href="./assets/lobby.css">
-  <script type="module" src="./assets/lobby.js"></script>
-  <link rel="stylesheet" href="./assets/measurement.css?v=1">
-  <script type="module" src="./assets/measurement.js?v=gaRounds2"></script>
+  <link rel="stylesheet" href="./assets/lobby.css?v=ac0d892fdea8">
+  <link rel="stylesheet" href="./assets/site-info.css?v=ac0d892fdea8">
+  <script type="module" src="./assets/lobby.js?v=ac0d892fdea8"></script>
+  <link rel="stylesheet" href="./assets/measurement.css?v=ac0d892fdea8">
+  <script type="module" src="./assets/measurement.js?v=ac0d892fdea8"></script>
 </head>
 <body>
   <main id="home">
     <header>
-      <a class="logo" href="#home" aria-label="PlayPop home">🎮 Play<span>Pop</span></a>
-      <nav aria-label="Main navigation">
-        <a href="#home">Home</a>
-        <a href="#games">Games</a>
-        <a href="#trending">Trending</a>
+      <a class="logo" href="#home" aria-label="PlayPop home" data-zh-label="PlayPop 首页">🎮 Play<span>Pop</span></a>
+      <nav aria-label="Main navigation" data-zh-label="主导航">
+        <a href="#home" data-zh="首页">Home</a>
+        <a href="#games" data-zh="游戏">Games</a>
+        <a href="#trending" data-zh="热门">Trending</a>
       </nav>
-      <input type="search" id="search" placeholder="Search games" aria-label="Search games">
-      <button type="button" id="random">⚄ Play Random</button>
+      <button type="button" id="search-toggle" aria-controls="search" aria-expanded="false" aria-label="Search games" data-zh-label="搜索游戏">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+          <g><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 5.5 5.5"/></g>
+          <path d="M5 5l14 14M19 5 5 19"/>
+        </svg>
+      </button>
+      <input type="search" id="search" placeholder="Search games" aria-label="Search games" data-zh-label="搜索游戏">
+      <button type="button" id="random">⚄ <span data-zh="">Play </span><span data-zh="随机玩">Random</span></button>
+      <button type="button" id="language">中文</button>
     </header>
 
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="intro">
-        <small id="hero-feature"></small>
-        <h1 id="hero-title">Fun Mini Games<br>Play Anytime!</h1>
-        <p>Relax, have fun, and discover<br>your next favorite game.</p>
-        <a class="button pink" id="hero-play" href="#games"><span aria-hidden="true">▶</span> Play Now</a>
+    <section class="hero" aria-label="Game highlights" data-zh-label="游戏轮播">
+      <template id="event-highlight">
+        <a class="hero-slide event-slide" inert>
+          <img class="event-art" alt="" fetchpriority="high">
+          <div class="event-copy">
+            <small class="clock"><span></span></small>
+            <h2></h2>
+            <p></p>
+            <span class="event-play"></span>
+          </div>
+        </a>
+      </template>
+      <div class="hero-track">
+        <a class="hero-slide social-slide" data-game="socialpop" href="./games/socialpop/" inert>
+          <img class="globe" src="./games/socialpop/globe.webp" width="1140" height="760" alt="">
+          <div class="social-copy">
+            <div class="social-heading">
+              <strong>SocialPop<span>.</span></strong>
+              <span class="social-online"></span>
+            </div>
+            <h2><span data-zh="不用打字，">No words. </span><span data-zh="只凭感觉。">Just vibes.</span></h2>
+            <p data-zh="用一个表情，和世界打个招呼。">Small moments. Global connections.</p>
+            <div class="social-actions">
+              <b>18+</b>
+              <span class="social-play"><span data-zh="开始聊天">Start chatting</span><span aria-hidden="true">↗︎</span></span>
+            </div>
+          </div>
+        </a>
+        <div class="hero-slide pipi-slide" data-game="meet-pipi" inert>
+          <div class="intro">
+            <h1 id="hero-title"><small data-zh="摸摸皮皮">Meet Pipi</small><span data-zh="小游戏">Fun Mini Games</span><br><span data-zh="随时开玩！">Play Anytime!</span></h1>
+            <p><span data-zh="摸摸皮皮，给小猪洗个澡，">Relax, have fun, and discover</span><br><span data-zh="看看你最喜欢哪一个！">your next favorite game.</span></p>
+            <p class="intro-compact" data-zh="随时开玩，治愈一下。">A little dose of happiness.</p>
+            <a class="button pink" id="hero-play" href="./games/meet-pipi/"><span aria-hidden="true">▶</span> <span data-zh="马上玩">Play Now</span></a>
+          </div>
+          <div class="hero-art"><img id="hero-cover" src="./games/meet-pipi/cover.webp" width="1248" height="832" alt=""></div>
+        </div>
       </div>
-      <div class="hero-art"><img id="hero-cover" width="1248" height="832" fetchpriority="high" alt=""></div>
+      <button class="hero-arrow" id="prev" type="button" aria-label="Previous game" data-zh-label="上一款"></button>
+      <button class="hero-arrow" id="next" type="button" aria-label="Next game" data-zh-label="下一款"></button>
+      <div class="hero-dots" role="group" aria-label="Choose a game" data-zh-label="选择轮播游戏"></div>
     </section>
 
     <section id="trending" aria-labelledby="featured-title">
       <div class="heading">
-        <h2 id="featured-title">🔥 Featured Games</h2>
-        <a href="#games">View All <span aria-hidden="true">→</span></a>
+        <h2 id="featured-title" data-zh="🔥 精选游戏">🔥 Featured Games</h2>
+        <a href="#games"><span data-zh="查看全部">View All</span> <span aria-hidden="true">→</span></a>
       </div>
       <div class="grid" id="featured"></div>
     </section>
 
     <section id="games" aria-labelledby="games-title">
       <div class="heading">
-        <h2 id="games-title">🎮 More Games</h2>
-        <div id="filters" role="group" aria-label="Filter games"></div>
+        <h2 id="games-title" aria-live="polite">🎮 More Games</h2>
+        <div id="filters" role="group" aria-label="Filter games" data-zh-label="按类型筛选游戏"></div>
       </div>
       <div class="grid" id="all"></div>
-      <p id="empty-results" role="status" hidden>No games match your search.</p>
+      <p id="empty-results" role="status" hidden>
+        <span data-zh="没找到游戏，试试别的词吧。">No games match your search.</span>
+        <button id="reset-search" type="button" data-zh="清除筛选">Clear filters</button>
+      </p>
       <noscript><p>Enable JavaScript to view the game library and play.</p></noscript>
     </section>
-
-    <footer>© PlayPop · Relax and play. <button id="analytics-settings" type="button" hidden>Cookie settings</button></footer>
   </main>
+  <footer class="site-footer" id="site-footer">
+    <nav aria-label="Site information" data-zh-label="网站信息">
+      <a href="./about/" data-zh="关于我们">About</a>
+      <a href="./privacy/" data-zh="隐私政策">Privacy Policy</a>
+      <a href="./terms/" data-zh="使用条款">Terms of Use</a>
+      <button id="analytics-settings" type="button" data-zh="Cookie 设置" hidden>Cookie settings</button>
+    </nav>
+    <p>© PlayPop</p>
+  </footer>
 </body>
 </html>

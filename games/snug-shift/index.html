@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f2edf8">
+  <meta name="description" content="Mix and match characters, play two 3D pose challenges, and record your favorite moments in Snug Shift.">
+  <title data-zh="小人摆姿势 · PlayPop">Snug Shift · PlayPop</title>
+  <link rel="icon" href="../../assets/favicon.webp" type="image/webp">
+  <link rel="stylesheet" href="../../assets/shared.css?v=ac0d892fdea8">
+  <link rel="stylesheet" href="../../assets/next-game.css?v=ac0d892fdea8">
+  <link rel="stylesheet" href="../../assets/measurement.css?v=ac0d892fdea8">
+  <link rel="stylesheet" href="./snug.css?v=ac0d892fdea8">
+  <script src="../../assets/game-load.js?v=ac0d892fdea8"></script>
+  <script type="module" data-game-entry src="./play.js?v=ac0d892fdea8"></script>
+  <script type="module" src="../../assets/measurement.js?v=ac0d892fdea8"></script>
+</head>
+<body>
+  <header class="snug-nav">
+    <a class="game-home" href="../../" aria-label="PlayPop lobby" data-zh-label="返回大厅">PlayPop lobby</a>
+    <div class="scene-picker" role="group" aria-label="Choose a scene" data-zh-label="选择场景">
+      <button class="scene-option" type="button" data-scene-choice="cuddle" aria-pressed="true" data-zh="抱一抱">Cuddle</button>
+      <button class="scene-option" type="button" data-scene-choice="bathroom" aria-pressed="false" data-zh="蹲一蹲">Squat</button>
+    </div>
+    <button class="utility" id="language" type="button">中文</button>
+  </header>
+  <main class="snug" aria-labelledby="title">
+    <h1 class="sr-only" id="title" data-zh="小人摆姿势">Snug Shift</h1>
+    <p class="sr-only" id="instructions"></p>
+    <section class="snug-game" aria-label="Pose challenge" data-zh-label="摆姿势挑战">
+      <div class="board-header">
+        <span class="sr-only" id="meter-label" data-zh="进度">Progress</span>
+        <div class="meter" role="progressbar" aria-labelledby="meter-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <span></span>
+        </div>
+        <strong id="progress" aria-hidden="true">0%</strong>
+      </div>
+      <button class="utility" type="button" id="open-result" hidden data-zh="查看成绩">Result</button>
+      <p id="feedback" role="status"></p>
+      <div class="scene-actions" role="group" aria-label="Game tools" data-zh-label="游戏工具">
+        <button class="utility" id="cast-open" type="button" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="7" r="4"/><path d="M3 21v-2a7 6 0 0 1 14 0v2M17 4a4 4 0 0 1 0 7m2 3q3 1 3 6"/></svg>
+          <span data-zh="换人">Cast</span>
+        </button>
+        <button class="utility" id="goal-open" type="button" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>
+          <span data-zh="示范">Goal</span>
+        </button>
+        <button class="utility record" id="record" type="button" aria-pressed="false"><span data-zh="录制">Record</span></button>
+        <button class="utility" id="clip-open" type="button" aria-haspopup="dialog" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="4"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg>
+          <span data-zh="回看">Video</span>
+        </button>
+        <button class="utility" id="snug-reset" type="button" aria-label="Reset pose" data-zh-label="重新摆姿势">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8.5 8.5 0 1 1 .6 6M4 4v6h6"/></svg>
+          <span data-zh="重来">Reset</span>
+        </button>
+      </div>
+      <div class="snug-scene">
+        <div id="board" role="group" aria-label="Drag the character in yellow" data-zh-label="拖动黄色小人" aria-describedby="instructions keys">
+          <canvas id="bedroom" width="1120" height="880" aria-hidden="true"></canvas>
+          <div class="targets" aria-hidden="true"></div>
+          <div class="handles"></div>
+          <div id="scene-status" class="scene-status">
+            <p role="status" data-zh="加载中…">Loading…</p>
+            <button class="utility" type="button" hidden data-zh="重试">Retry</button>
+          </div>
+        </div>
+      </div>
+      <noscript><p>Enable JavaScript to play.</p></noscript>
+    </section>
+    <aside id="next-game" class="playpop-next" lang="en" aria-label="Round result" hidden></aside>
+  </main>
+  <dialog class="snug-dialog" id="cast-dialog" aria-labelledby="cast-title">
+    <h2 id="cast-title" data-zh="选择小人">Choose your cast</h2>
+    <label class="cast-choice" for="yellow-cast"><span data-zh="黄色小人">Yellow</span> <select class="utility" id="yellow-cast"></select></label>
+    <label class="cast-choice" for="blue-cast"><span data-zh="蓝色小人">Blue</span> <select class="utility" id="blue-cast"></select></label>
+    <div class="dialog-tools">
+      <button id="sound" class="utility" type="button" aria-pressed="true" data-zh="声音">Sound</button>
+      <form method="dialog"><button class="utility" type="submit" data-zh="完成">Done</button></form>
+    </div>
+  </dialog>
+  <dialog class="snug-dialog" id="goal-dialog" aria-labelledby="goal-title">
+    <h2 id="goal-title" data-zh="动作示范">Goal pose</h2>
+    <canvas id="goal-image" width="560" height="440" role="img" aria-label="Preview of the completed pose" data-zh-label="完成动作示范"></canvas>
+    <p id="goal-copy"></p>
+    <p id="keys" data-zh="按 Tab 选圆圈，用方向键移动。按住 Shift 可加快。">Tab selects a ring. Arrow keys move it. Hold Shift for bigger steps.</p>
+    <form method="dialog"><button class="utility" type="submit" data-zh="继续玩">Back to play</button></form>
+  </dialog>
+  <dialog class="snug-dialog" id="clip-dialog" aria-labelledby="clip-title">
+    <h2 id="clip-title" data-zh="我的视频">Your recording</h2>
+    <video controls playsinline hidden></video>
+    <p data-clip-note role="status"></p>
+    <div class="dialog-tools">
+      <a class="utility" download hidden data-zh="保存视频">Save video</a>
+      <button class="utility" data-clip-share type="button" hidden data-zh="分享视频">Share video</button>
+      <form method="dialog"><button class="utility" type="submit" data-zh="继续玩">Back to play</button></form>
+    </div>
+  </dialog>
+</body>
+</html>

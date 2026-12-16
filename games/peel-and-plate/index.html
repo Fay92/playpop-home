@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#edf5eb">
+  <meta name="description" content="How fast can you peel a tea egg? Tap gently to crack the shell, then pull slowly to peel both sides.">
+  <title>Peel &amp; Plate · PlayPop</title>
+  <link rel="icon" href="../../assets/favicon.webp" type="image/webp">
+  <link rel="stylesheet" href="../../assets/shared.css?v=ac0d892fdea8">
+  <link rel="stylesheet" href="../../assets/next-game.css?v=ac0d892fdea8">
+  <link rel="stylesheet" href="../../assets/measurement.css?v=ac0d892fdea8">
+  <link rel="stylesheet" href="./peel.css?v=ac0d892fdea8">
+  <script src="../../assets/game-load.js?v=ac0d892fdea8"></script>
+  <script type="module" data-game-entry src="./play.js?v=ac0d892fdea8"></script>
+  <script type="module" src="../../assets/measurement.js?v=ac0d892fdea8"></script>
+</head>
+<body>
+  <main class="peel">
+    <header class="peel-nav">
+      <a class="pill pill-light game-home" href="../../">PlayPop lobby</a>
+      <button class="pill pill-light" id="sound" type="button" aria-label="Mute sound" aria-pressed="false">Sound on</button>
+    </header>
+    <section aria-labelledby="peel-title">
+      <div class="peel-heading">
+        <div>
+          <h1 id="peel-title">Peel &amp; Plate</h1>
+          <p id="controls">Tap gently to crack. Pull slowly to peel both sides.</p>
+        </div>
+        <button class="pill pill-light" id="reset-shell" type="button">New egg</button>
+      </div>
+      <div class="egg-board">
+        <dl class="egg-scores" aria-label="Current round">
+          <div><dt>Peeled</dt><dd id="peeled">0%</dd></div>
+          <div><dt>Intact</dt><dd id="integrity">100%</dd></div>
+          <div><dt>Time</dt><dd id="round-time">0.0s</dd></div>
+        </dl>
+        <div class="egg-view">
+          <canvas id="egg" tabindex="0" aria-label="Egg to crack and peel" aria-describedby="controls key-help"></canvas>
+          <div id="world-best" hidden><span aria-hidden="true">🏆</span> <span></span></div>
+          <aside id="next-game" class="playpop-next" lang="en" aria-label="Round result" hidden></aside>
+        </div>
+        <p id="peel-status" role="status">Tap the shell to start.</p>
+      </div>
+      <p id="key-help">Keyboard: Aim with arrow keys, Enter to crack, Space to peel, or R to turn.</p>
+      <noscript><p>Enable JavaScript to play.</p></noscript>
+    </section>
+  </main>
+</body>
+</html>

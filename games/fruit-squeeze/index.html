@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#faf5f0">
+  <meta name="description" content="Scoop a ripe watermelon or burst a giant blueberry. Feel the flesh give and hear each juicy squeeze.">
+  <title>Fruit Squeeze · PlayPop</title>
+  <link rel="icon" href="../../assets/favicon.webp">
+  <link rel="stylesheet" href="../../assets/next-game.css?v=ac0d892fdea8">
+  <link rel="stylesheet" href="../../assets/measurement.css?v=ac0d892fdea8">
+  <link rel="stylesheet" href="fruit.css?v=ac0d892fdea8">
+  <script type="module" src="../../assets/measurement.js?v=ac0d892fdea8"></script>
+  <script src="../../assets/game-load.js?v=ac0d892fdea8"></script>
+  <script type="module" data-game-entry src="./watermelon.js?v=ac0d892fdea8"></script>
+</head>
+<body>
+<header>
+  <a class="game-home" href="../../">PlayPop lobby</a>
+  <button id="sound" type="button" aria-label="Mute sound" aria-pressed="true">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="waves" d="M16 8q4 4 0 8m3-11q7 7 0 14"/><path class="slash" d="m15.5 9 6 6m0-6-6 6"/></svg>
+    <span>Sound on</span>
+  </button>
+</header>
+<main>
+  <h1>Fruit <em>Squeeze</em></h1>
+  <section class="studio" aria-label="Fruit squeezing experience">
+    <div class="play-area">
+      <canvas id="fruit" tabindex="0" role="button" aria-label="Press the watermelon flesh" aria-describedby="hint key-help">Hold Space to squeeze.</canvas>
+    </div>
+  </section>
+  <div class="fruit-tools">
+    <div class="meter"><div class="meter-label"><span>Damage</span><span id="reading">0%</span></div><div class="track"><i></i></div></div>
+    <div class="fruit-actions">
+      <button id="reset-fruit" type="button" hidden>Again</button>
+      <nav class="fruit-picker" aria-label="Choose a fruit">
+        <a href="./" data-mode="watermelon" aria-label="Watermelon" title="Watermelon">🍉</a>
+        <a href="?fruit=blueberry" data-mode="blueberry" aria-label="Giant Blueberry" title="Giant Blueberry">🫐</a>
+      </nav>
+      <button id="view-result" type="button" aria-controls="next-game" hidden>Result</button>
+    </div>
+  </div>
+  <p id="hint" class="sr">Hold to scoop or drag to crush.</p>
+  <span id="key-help" class="sr">With a keyboard, hold Space to squeeze and release to let go.</span>
+  <span id="announce" role="status" class="sr"></span>
+</main>
+<aside id="next-game" class="playpop-next" lang="en" aria-label="Round result" hidden></aside>
+</body>
+</html>

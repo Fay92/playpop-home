@@ -6,10 +6,10 @@ https://commons.wikimedia.org/wiki/File:Whiskers%27_purr.ogg
 
 meow.mp3: Maullido de gata hembra joven, recorded by George Miquilena. CC0 1.0.
 https://commons.wikimedia.org/wiki/File:Maullido_de_gata_hembra_joven.ogg
-kitten.mp3 uses the same recording with a higher pitch and softer equalization.
+kitten.mp3 uses the same recording with a higher pitch and softer equalization for paw greetings and the hidden chin reply.
 
 mew.mp3: Meow of a pleading cat, recorded by Heismark. Public domain.
-This single recording supplies all of Pipi's current petting meows.
+This recording supplies Pipi's petting and scratching replies.
 https://commons.wikimedia.org/wiki/File:Meow_of_a_pleading_cat.oga
 
 hiss.mp3: Cat hissing, recorded by Zabuhailo. CC0 1.0.

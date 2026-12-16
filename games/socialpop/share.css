@@ -1,0 +1,9 @@
+#formats button{padding:8px 16px;border-radius:50px}canvas{height:min(40dvh,74vw,425px);margin:12px auto 5px}#choose{max-height:15dvh;overflow:auto}#choose button{width:100%;border-radius:12px;font-size:18px;padding:6px}#choose .active:after{content:'✓';font-size:14px}.downloads{margin-top:14px}
+#formats{gap:12px}
+#formats>div{border:1px solid var(--line);border-radius:50px;padding:3px;gap:1px}
+#formats button{font-size:13px;padding:8px 13px;font-weight:600}
+#highlights button{font-size:24px;filter:grayscale(1);padding:6px;opacity:.5}
+#highlights .active{opacity:1;filter:none}
+#choose button{min-height:40px}
+@media(max-width:365px){#formats button{padding:7px 9px}}
+#preview canvas { max-width: 100%; object-fit: contain; }

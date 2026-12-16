@@ -1,0 +1,1 @@
+async function n(){let t;try{const e=import("./vendor/rapier/rapier-0.21.0.js").then(async({default:r})=>(await r.init(),r)),a=new Promise((r,i)=>{t=setTimeout(()=>i(new Error("Physics load timed out")),8e3)});return await Promise.race([e,a])}catch(e){return console.warn("Rapier unavailable. Using the original controls.",e),null}finally{clearTimeout(t)}}export{n as loadRapier};

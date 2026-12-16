@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>Room privacy · PlayPop</title>
+<style>
+@font-face{font-family:Nunito;src:url(nunito.ttf)}@font-face{font-family:Fraunces;src:url(fraunces.ttf)}
+body{background:#fff7e6;color:#493d30;font:1.05rem/1.55 Nunito,system-ui;margin:0 auto;padding:2rem 1.4rem 5rem;max-width:42rem}
+h1,h2,a{color:#164f42}h1,h2{font-family:Fraunces,Georgia;line-height:1.12}h2{margin:1.6em 0 .4em;font-size:1.4rem}p{margin:.5em 0}a{text-underline-offset:4px}
+</style>  <link rel="stylesheet" href="../../assets/measurement.css?v=ac0d892fdea8">
+  <script type="module" src="../../assets/measurement.js?v=ac0d892fdea8"></script>
+</head>
+<body>
+<a href="./" id="back">← Back to the room</a>
+<h1>Your Christmas room &amp; privacy</h1>
+<p>PlayPop · December 8, 2026</p>
+<h2>What friends can see</h2>
+<p>Anyone with the link can see the room nickname, tree, decorations and opening time. They can leave a wish without an account. Use a nickname and keep sensitive information out of your message.</p>
+<h2>Who can read a wish?</h2>
+<p>We store the sender’s name and wish so the room owner can open them at midnight on December 24 in the time zone used to create the room. Your message appears on your own screen as you send it. Replays, posters and public cards never show it. New messages and signatures are encrypted on the server. Earlier test messages may be stored in plain text. This is not end-to-end encryption.</p>
+<h2>Returning safely</h2>
+<p>We store a private key in this browser and a hash on the server. Anyone with the key can manage the room. Save it privately, never send it as an invitation. If you lose both the saved key and the browser data, we cannot verify ownership.</p>
+<h2>Removing or reporting content</h2>
+<p>Owners can open ? and select Manage room to forget this device or delete the room and wishes. After opening a wish, they can remove it or report and remove it. Guests can report the room. We keep the reason and item identifiers for review, without copying the message into the report. To withdraw a sent wish, contact the room owner.</p>
+<h2>Storage and protection</h2>
+<p>This browser keeps a separate random key for each tree so you can send one wish and move your ornament. Clearing storage or changing devices loses this access. We store the room’s time zone and opening time. To limit abuse, we use a keyed hash of the network address, message fingerprints and timestamps. The host may process connection logs. Rooms and wishes stay until the owner deletes them or PlayPop manually clears the test site. There is no automatic end-of-season deletion. Recovery copies are private. Deleted rooms cannot be reopened with an old key.</p>
+<h2>Activity counts</h2>
+<p>We count tree creations, visits, wishes, PNG download requests and invitation copies. To count unique visitors and first wishes, we use a random browser identifier and separate hashed identifiers for visitors and trees with event times. Counts exclude names, messages and owner keys. Declining analytics disables these counts. We remember your language on this device and briefly use the invited room code in this tab to recognize a new tree created through an invitation.</p>
+<h2>Optional analytics</h2>
+<p>On playpop.fun we ask permission before using Google Analytics to count visits, actions and completed steps. We exclude room codes, nicknames, keys and messages from those events. You can change your choice under Cookie settings in How to play. Production analytics are off on the preview site.</p>
+<script type="module">
+import { zh } from './language.js?v=ac0d892fdea8';
+if (zh) {
+  document.documentElement.lang = 'zh-CN';
+  document.title = '小屋隐私说明 · PlayPop';
+  const copy = [
+    '返回小屋','圣诞小屋与隐私','PlayPop · 2026 年 12 月 8 日',
+    '好友能看到什么？','持有链接的人都能看到小屋昵称、圣诞树、挂饰和解锁时间，无需注册就能留言。请使用昵称，避免留下敏感信息。',
+    '谁能看到祝福？','我们保存署名和祝福，房主可在创建小屋所在时区的 12 月 24 日零点查看。只有发送者首次送出时在自己的画面中看到正文，重播、海报和公开贺卡均不展示。新留言和署名在服务端加密，早期测试留言可能以明文保存。此功能不提供端到端加密。',
+    '如何安全返回？','浏览器会保存私密密钥，服务器保存密钥的哈希值。持有密钥的人可以管理小屋，请妥善保管，切勿把密钥当作邀请链接发送。若丢失密钥且清除了浏览器记录，我们无法核实你的身份。',
+    '移除和举报','房主可在右上角「?」的「管理小屋」中移除本机记录或删除小屋和祝福。解锁后，可移除或举报并移除祝福。访客可以举报小屋。举报只保存原因和相关编号，不复制留言。若需撤回祝福，请联系房主。',
+    '存储与保护','浏览器为每棵树单独保存随机凭证，用于限制一份祝福和移动自己的挂饰。清除数据或更换设备后无法找回移动权限。我们保存创建时区和解锁时间，使用网络地址的加密哈希、留言指纹和时间戳防止滥用。托管服务可能处理连接日志。小屋与祝福保留至房主删除或 PlayPop 手动清理测试站，活动结束后不会自动删除。恢复副本不公开，已删除的小屋无法用旧密钥打开。',
+    '活动计数','统计建树、邀请访问、祝福、分享图下载请求和邀请复制。为去重访客和计算首份祝福用时，浏览器会保存随机标识，服务端分别保存访客和树的哈希标识及事件时间，不含姓名、密钥或祝福正文。拒绝统计后不再计入。本机记住语言选择，当前标签页会临时使用受邀小屋编号识别邀请带来的新树。',
+    '可选统计','正式站 playpop.fun 经同意后才使用 Google Analytics 统计访问、点击和完成步骤。统计事件不含小屋编号、昵称、密钥或祝福。可在「怎么玩」的 Cookie 设置中更改选择。测试站关闭了正式站的 Google Analytics。'
+  ];
+  document.querySelectorAll('body > :is(a,h1,h2,p)').forEach((el,i)=>{ el.textContent = copy[i]; });
+}
+</script>
+<script>document.getElementById('back').onclick=e=>{if(history.length>1){e.preventDefault();history.back()}}</script>
+</body></html>

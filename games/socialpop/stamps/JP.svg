@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="300" height="246" viewBox="0 0 300 246">
+  <defs>
+    <linearGradient id="sky" x2=".28" y2="1">
+      <stop stop-color="#969fff"/><stop offset=".42" stop-color="#ecc3f5"/><stop offset=".68" stop-color="#ffceb2"/><stop offset="1" stop-color="#fff3ca"/>
+    </linearGradient>
+    <linearGradient id="mountain" x2=".3" y2="1">
+      <stop stop-color="#2e52ae"/><stop offset=".54" stop-color="#3d6fcf"/><stop offset="1" stop-color="#81b3eb"/>
+    </linearGradient>
+    <linearGradient id="snow" x2="1" y2=".2">
+      <stop stop-color="#fff9ea"/><stop offset=".5" stop-color="#fffafa"/><stop offset="1" stop-color="#bddcff"/>
+    </linearGradient>
+    <path id="petals" d="M0 0C-22 -1 -16 -17 -5 -12Q-6 -22 3 -22Q12 -21 9 -13Q20 -16 20 -6Q20 2 12 2Q18 13 8 16Q2 18 0 10C-5 25 -23 9 -12 1Z"/>
+    <g id="flower"><use xlink:href="#petals" fill="#ffbadc"/><use xlink:href="#petals" fill="#fff0eb" transform="scale(.68) rotate(32)"/><circle r="4" fill="#ec7ca8"/></g>
+    <g id="blossoms">
+      <path stroke="#6c395f" stroke-width="4" fill="none" d="M-18 -5Q43 28 87 85M42 42L46 80M58 55L97 57"/>
+      <g fill="#f382b5">
+        <use xlink:href="#petals" x="28" y="35"/><use xlink:href="#petals" x="50" y="55"/><use xlink:href="#petals" x="82" y="52"/>
+      </g>
+      <use xlink:href="#flower" x="6" y="18"/><use xlink:href="#flower" x="42" y="20"/><use xlink:href="#flower" x="13" y="56"/>
+      <use xlink:href="#flower" x="65" y="37"/><use xlink:href="#flower" transform="translate(93 57) scale(.69)"/>
+      <use xlink:href="#flower" transform="translate(77 75) scale(.8)"/><use xlink:href="#flower" transform="translate(46 81) scale(.72)"/>
+    </g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0H300V246H0Z"/>
+  <g fill="#ffe4e8">
+    <path opacity=".67" d="M0 25C22 58 44 23 67 50C93 49 84 64 122 60L192 76L101 74L47 63L0 67Z"/>
+    <path opacity=".85" d="M300 95Q264 100 247 110T184 119L251 121L300 112Z"/>
+    <path d="M0 116L106 128L0 130M100 27L201 38L153 38"/>
+  </g>
+  <circle cx="83" cy="128" r="22" fill="#fff4d4"/>
+  <path fill="#b89fdd" d="M0 161L20 150L68 174L97 158L128 177L167 167L185 171L218 158L245 163L267 145L300 153V246H0Z"/>
+  <path fill="url(#mountain)" d="M-8 209Q72 179 106 140L140 100L153 102L166 99Q208 167 315 194V246H0Z"/>
+  <path fill="#6aa5ed" d="M140 103L119 159L100 185L122 149L114 153L66 194L92 164L61 184L104 147Z"/>
+  <path fill="#284ca9" d="M165 104Q198 153 255 177L232 174L247 183L209 169L226 187L204 176L175 139L194 174L167 141L179 170L158 134Z"/>
+  <path fill="url(#snow)" d="M89 158L112 130L122 122L137 99L142 97L150 99L157 100L164 97L169 101L178 117L190 130L198 135L214 155L185 137L189 146L175 130L169 128L179 151L163 133L158 125L159 147L151 122L145 135L141 129L123 158L134 124L111 148L116 136Z"/>
+  <path fill="#97beef" d="M166 102L173 118L184 132L169 121L157 109L157 100M148 106L140 113L136 128Z"/>
+  <path fill="#ffefe8" opacity=".76" d="M0 171L57 178L119 181L69 186L0 183M300 162L218 166L300 169Z"/>
+  <path fill="#385cb0" d="M0 188L37 184L94 207L133 210L189 202L236 187L300 183V246H0Z"/>
+  <path fill="#233a84" d="M0 210Q31 198 73 217Q136 240 222 212L300 197V246H0Z"/>
+  <use xlink:href="#blossoms" transform="translate(308 19) scale(-1.12 1.08)"/>
+  <use xlink:href="#blossoms" transform="translate(303 -11) scale(-.74 .74)"/>
+  <use xlink:href="#blossoms" transform="translate(-11 256) scale(1.16 -1)"/>
+  <use xlink:href="#blossoms" transform="translate(36 250) scale(.64 -.45)"/>
+  <g fill="#ffd7ee">
+    <ellipse cx="135" cy="205" rx="6" ry="3" transform="rotate(-34 135 205)"/>
+    <ellipse cx="46" cy="146" rx="5" ry="3" transform="rotate(31 46 146)"/>
+    <ellipse cx="240" cy="136" rx="5" ry="3" transform="rotate(-40 240 136)"/>
+    <ellipse cx="185" cy="69" rx="5" ry="3" transform="rotate(45 185 69)"/>
+  </g>
+</svg>

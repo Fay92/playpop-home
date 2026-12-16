@@ -1,0 +1,5 @@
+Rapier JavaScript bindings by Dimforge. Apache-2.0, see LICENSE.txt.
+https://github.com/dimforge/rapier.js
+@dimforge/rapier3d-compat 0.21.0, dist/rapier.mjs served as rapier-0.21.0.js
+https://registry.npmjs.org/@dimforge/rapier3d-compat/-/rapier3d-compat-0.21.0.tgz
+Archive integrity: sha512-tCl1HPGwOhn5aCQbgqWbOH+Nx/5fnr3IPAnzQuR7zIhC/raqi2yxC6LhvZqjdI2El5hQgY5RDAwDrAjAi2FdPA==

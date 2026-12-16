@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="300" height="246" viewBox="0 0 300 246">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#a9adff"/><stop offset=".43" stop-color="#ebcafa"/><stop offset=".77" stop-color="#ffddbf"/><stop offset="1" stop-color="#ffefaa"/>
+    </linearGradient>
+    <radialGradient id="sun"><stop stop-color="#fffde4"/><stop offset="1" stop-color="#fff1d0" stop-opacity="0"/></radialGradient>
+    <linearGradient id="iron" x2="0" y2="1">
+      <stop stop-color="#543360"/><stop offset=".65" stop-color="#6a334f"/><stop offset="1" stop-color="#733948"/>
+    </linearGradient>
+    <g id="leg">
+      <path fill="url(#iron)" d="M146 32Q142 114 123 171Q108 216 78 246H105Q112 215 150 215V205H124Q148 146 150 32Z"/>
+      <path fill="#ec9a7c" opacity=".68" d="M146 45Q142 137 115 197L121 186Q143 125 146 45M119 211L95 243H100L121 217Z"/>
+      <path fill="none" stroke="#472749" stroke-width="2.5" d="M145 104L149 115L142 121L146 136L137 139L142 153L131 156L137 170L124 174L129 190L114 194L121 205M103 213L109 227L91 229L99 242"/>
+      <path fill="none" stroke="#ffce9a" stroke-width="1.5" d="M147 120L140 135M143 142L135 152M138 158L129 168M132 176L120 188M124 195L112 203"/>
+    </g>
+    <path id="roof" d="M0 248V218H5V214L11 208H24L31 214V218H35V226H41V213H45V200L47 199V197Q48 188 56 185V178H58V185Q66 188 67 197V200H69V213H74V218H82V212H87V207H91V212H99V218H110V248Z"/>
+  </defs>
+  <path fill="url(#sky)" d="M0 0H300V246H0Z"/>
+  <circle cx="230" cy="189" r="123" fill="url(#sun)"/>
+  <g fill="#ffeff8">
+    <path opacity=".74" d="M0 46Q9 39 20 45C24 24 58 22 63 47Q76 41 86 54L126 62L0 60Z"/>
+    <path opacity=".48" d="M300 73C290 61 275 60 267 71C262 48 223 51 221 79Q210 72 201 82L166 87L300 90Z"/>
+    <path opacity=".64" d="M0 112Q11 91 37 108Q51 103 62 119L99 126L0 124Z"/>
+    <path opacity=".8" d="M300 126Q288 119 277 130Q267 127 262 136L193 141L300 143Z"/>
+  </g>
+  <path fill="#ffdfd8" d="M0 157L120 167L0 168M300 100L232 106L300 107M115 80L38 76L116 76"/>
+  <circle fill="#fffbe5" cx="227" cy="190" r="21"/>
+  <path fill="#e8a397" d="M0 196L12 189L26 195L58 192L73 202L87 200L96 192L103 201L124 204L144 200L170 205L185 195L200 199L211 188L224 198L250 189L266 196L286 188L300 195V246H0Z"/>
+  <g fill="#c17b85">
+    <use xlink:href="#roof" transform="translate(12 -3)"/>
+    <use xlink:href="#roof" transform="translate(321 -1) scale(-1 1)"/>
+    <path d="M0 204L16 190L32 203V219H56V246H0M165 246V209L184 206V201H201V210L222 201L238 210V246Z"/>
+  </g>
+  <g fill="#9b5a72">
+    <use xlink:href="#roof" transform="translate(300 16) scale(-1 1)"/>
+    <use xlink:href="#roof" transform="translate(-29 13)"/>
+    <path d="M0 246V224L19 213L42 225H71V220H83V227H116V246M300 246V210L276 216V236H220V246Z"/>
+  </g>
+  <path fill="#feb575" d="M124 246L150 224L176 246Z"/>
+  <use xlink:href="#leg"/><use xlink:href="#leg" transform="translate(300) scale(-1 1)"/>
+  <path fill="#482648" d="M149 8H151V21H155V25H158V34H142V25H145V21H149ZM129 152H171V161H129ZM105 200H195V212H105Z"/>
+  <path stroke="#f3ae88" stroke-width="3" stroke-dasharray="4 4" d="M108 205H193M132 156H170M144 29H156"/>
+  <path stroke="#ab615f" stroke-width="3" d="M127 151H173M102 198H198M140 25H160"/>
+</svg>

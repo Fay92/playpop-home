@@ -1,0 +1,1 @@
+import{Mesh as t,PlaneGeometry as e}from"../../assets/vendor/three/three.module.min.js";const n=0;function a(){const o=new t(new e(12,12).rotateX(-Math.PI/2));return o.position.y=n,o}export{a as createFloorContact,n as floorY};

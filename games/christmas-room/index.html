@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#cb2734">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Create a cozy Christmas room. Invite friends to hang ornaments and leave wishes to open on December 24.">
+  <meta property="og:title" content="My Christmas Room · PlayPop">
+  <meta property="og:image" content="./cover.webp">
+  <title>My Christmas Room — PlayPop</title>
+  <link rel="icon" href="../../assets/favicon.webp">
+  <link rel="preload" href="nunito.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="../../assets/measurement.css?v=ac0d892fdea8">
+  <link rel="stylesheet" href="room.css?v=ac0d892fdea8">
+  <script type="module" src="../../assets/measurement.js?v=ac0d892fdea8"></script>
+  <script src="../../assets/game-load.js?v=ac0d892fdea8"></script>
+  <script type="module" data-game-entry src="room.js?v=ac0d892fdea8"></script>
+</head>
+<body>
+  <header>
+    <a href="../../" class="game-home">PlayPop lobby</a>
+    <div class="tools">
+      <button id="language" lang="zh-CN">中文</button>
+      <button id="sound" aria-label="Play music" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 17V5l11-2v12M9 9l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="16" rx="3" ry="2.5"/><path class="slash" d="m3 3 18 18"/></svg></button>
+      <button id="help" aria-label="How to play">?</button>
+    </div>
+  </header>
+  <main data-screen="initial">
+    <div class="snowbank" aria-hidden="true"></div>
+    <div class="intro">
+      <section id="welcome" hidden><h1>My Christmas Room</h1><p>Decorate a tree with your friends!</p></section>
+      <section id="room-intro" hidden><h1 id="title"></h1><p id="note"></p><p id="arrival" role="status" hidden></p></section>
+    </div>
+    <div id="snowfall" aria-hidden="true"></div>
+    <section id="stage" hidden aria-label="Christmas tree">
+      <img id="tree" fetchpriority="high" alt="Pipi and the Christmas tree">
+      <div id="lights" aria-hidden="true"></div>
+      <div id="branches"></div>
+      <div class="sparkles" aria-hidden="true"><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i></div>
+      <div id="gift" aria-hidden="true"><svg viewBox="0 0 120 112">
+        <defs>
+          <linearGradient id="wrap"><stop stop-color="#91212d"/><stop offset=".48" stop-color="#ec4a37"/><stop offset="1" stop-color="#951525"/></linearGradient>
+          <linearGradient id="ribbon"><stop stop-color="#c88122"/><stop offset=".45" stop-color="#fff29c"/><stop offset="1" stop-color="#e19c3a"/></linearGradient>
+        </defs>
+        <path d="M10 40h100v62l-50 7-50-7Z" fill="url(#wrap)" stroke="#872118"/>
+        <path d="M50 46h20v62H50z" fill="url(#ribbon)"/>
+        <path d="M10 40l50-10 50 10-50 10Z" fill="#5f2025" stroke="#ffc851" stroke-width="3"/>
+        <path d="M21 62h9m-4-5v10m51 19h12m-6-6v12m6-33h9m-5-5v10M27 90h10m-5-5v10" stroke="#ffe69a" stroke-width="2"/>
+        <g class="lid">
+          <path d="M60 32Q2 14 34 4q15-4 26 28 12-32 26-28 31 10-26 28" fill="none" stroke="url(#ribbon)" stroke-width="8"/>
+          <path d="M5 30l55 5 55-5v19l-55 7-55-7Z" fill="url(#wrap)" stroke="#9f1e23"/>
+          <path d="M49 33h22v22H49Z" fill="url(#ribbon)"/>
+        </g>
+      </svg><b>♥</b></div>
+      <div id="pages" hidden><button id="prev" aria-label="Previous ornaments">‹</button><span></span><button id="next" aria-label="Next ornaments">›</button></div>
+    </section>
+    <article class="letter">
+      <section id="landing" hidden>
+        <button class="primary" id="start-tree">Create my Christmas tree</button>
+        <div class="room-links"><a id="return" hidden>Back to my room</a></div>
+      </section>
+      <section id="loading" hidden><h1>Opening the room…</h1></section>
+      <section id="failed" hidden><h1>Oh, snow!</h1><p id="reason"></p><button class="primary" id="retry">Try again</button></section>
+      <section id="room" hidden>
+        <div class="timing"><time id="unlock"></time><div class="details"><span id="count" aria-live="polite"></span><span id="countdown" role="timer" hidden></span></div></div>
+        <button class="primary" id="read" hidden>Open my wishes</button>
+        <button class="primary" id="invite" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m9 10 6-4M9 14l6 4"/></svg>Invite friends</button>
+        <button class="primary" id="showcase" hidden>Share my tree</button>
+        <div id="share-tools" hidden>
+          <button class="secondary" id="poster"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Save image</button>
+          <button class="secondary" id="copy-invite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h1"/></svg>Copy invite</button>
+        </div>
+        <button class="primary" id="decorate" hidden>Hang an ornament</button>
+        <div id="card-tools" hidden>
+          <button class="secondary" id="view-card" hidden>Watch the card</button>
+          <button class="secondary" id="share-card" hidden>Share Christmas card</button>
+        </div>
+        <a href="./" id="new-room">Create my own tree</a>
+        <button id="replay" class="secondary" hidden>Replay animation</button>
+      </section>
+      <p id="status" role="status" hidden></p>
+    </article>
+  </main>
+  <dialog id="dialog" aria-labelledby="heading">
+    <button class="close" aria-label="Close">×</button>
+    <h2 id="heading"></h2>
+    <section id="instructions" hidden>
+      <ol>
+        <li>Pick a tree and name your room.</li>
+        <li>Share the link. Each friend can hang an ornament with a private wish.</li>
+        <li>Wishes open at midnight on December 24 in the time zone where the room was created. Only the owner can read them and share the animated card.</li>
+      </ol>
+      <p id="saved-here" hidden>This browser remembers your room. Back it up before switching browsers or clearing site data.</p>
+      <button class="primary" id="backup" hidden>Back up my room</button>
+      <button class="subtle" id="manage" hidden>Manage room</button>
+      <button class="subtle" id="restore">Restore a room</button>
+      <button class="subtle" id="flag-room" hidden>Report room</button>
+      <a class="subtle" href="privacy.html">Privacy &amp; data</a>
+      <button class="subtle" id="analytics-settings" hidden>Cookie settings</button>
+    </section>
+    <form id="create" hidden>
+        <label for="nickname">Your nickname</label>
+        <input id="nickname" placeholder="Enter your name" autocomplete="nickname" maxlength="24" required pattern=".*\S.*">
+        <div class="preview"><img id="preview" src="pipi-fir.webp?v=2" alt="Pipi and the Christmas tree"></div>
+        <fieldset>
+          <legend>Choose your tree</legend>
+          <div id="tree-options">
+            <button type="button" data-tree="fir" aria-pressed="true"><img src="pipi-fir.webp?v=2" loading="lazy" alt="">Classic</button>
+            <button type="button" data-tree="frost" aria-pressed="false"><img src="pipi-frost.webp?v=2" loading="lazy" alt="">Snowy</button>
+            <button type="button" data-tree="rose" aria-pressed="false"><img src="pipi-rose.webp?v=2" loading="lazy" alt="">Rosy</button>
+          </div>
+        </fieldset>
+        <small>Wishes open on Dec 24 at midnight in your time zone.</small>
+        <button class="primary" id="create-room">Create my tree</button>
+    </form>
+    <form id="recover" hidden>
+      <p>Choose your backup file or paste your recovery code.</p>
+      <label for="key">Recovery code</label><input id="key" required autocomplete="off" spellcheck="false">
+      <label class="file-pick">Choose backup file<input id="key-file" type="file" accept=".txt,text/plain"></label>
+      <button class="primary">Open my room</button>
+    </form>
+    <form id="compose" hidden>
+      <div id="ornaments" role="group" aria-label="Choose an ornament"></div>
+      <label for="sender">Your name</label><input id="sender" placeholder="From…" required pattern=".*\S.*" maxlength="24" autocomplete="nickname" aria-describedby="sender-error">
+      <p id="sender-error" role="alert" hidden></p>
+      <label for="message">Your wish</label><textarea id="message" required maxlength="280" rows="3" placeholder="A little Christmas wish…"></textarea>
+      <small>Only the owner can read your wish after the countdown. No links, please. <a href="privacy.html">Privacy</a></small>
+      <button class="primary" id="hang">Send my wish</button>
+    </form>
+    <section id="record" hidden>
+      <p>Start screen recording on your phone, then tap Play. The controls will disappear for five seconds.</p>
+      <button id="play-replay" class="primary">Play animation</button>
+    </section>
+    <section id="picture" hidden>
+      <img id="story" alt="Christmas invitation" hidden>
+      <p id="preparing">Making your image…</p>
+      <a class="primary" download="PlayPop-Christmas.png" id="download-story" hidden>Save PNG</a>
+      <button class="subtle" id="copy-story">Copy invitation and link</button>
+      <small>On mobile, you can also press and hold the image to save it.</small>
+    </section>
+    <section id="share" hidden>
+      <p id="explain"></p><textarea rows="4" id="link" aria-label="Link or recovery code" readonly></textarea>
+      <button class="primary" id="download" hidden>Save backup file</button>
+      <button class="primary" id="copy">Copy link</button>
+      <button class="subtle" id="native" data-share>Share with friends</button>
+      <div id="card-share-tools" hidden>
+        <button type="button" class="primary" id="share-card-result" data-share>Share</button>
+        <a class="subtle" id="save-card-image" hidden>Save image</a>
+        <p id="card-share-status" role="status"></p>
+        <textarea rows="3" id="card-share-message" aria-label="Message and card link" readonly hidden></textarea>
+      </div>
+    </section>
+    <section id="manage-room" hidden>
+      <p>On a shared device, back up your room before removing it from this browser.</p>
+      <button id="forget" class="save-room">Forget on this device</button>
+      <button id="remove-room" class="subtle danger">Delete room and wishes</button>
+    </section>
+    <form id="delete-form" hidden>
+      <p>This permanently deletes the room and all its wishes. Invitations and backups will stop working.</p>
+      <button class="primary">Delete permanently</button>
+    </form>
+    <form id="report" hidden>
+      <p id="report-detail"></p>
+      <fieldset><legend>What happened?</legend>
+        <label><input type="radio" name="reason" value="spam" required> Spam or scam</label>
+        <label><input type="radio" name="reason" value="harassment"> Harassment</label>
+        <label><input type="radio" name="reason" value="other"> Other concern</label>
+      </fieldset>
+      <button class="primary">Submit report</button>
+    </form>
+    <section id="post" hidden><div id="letters"></div></section>
+    <section id="locked" hidden><p></p></section>
+    <p id="error" role="alert" hidden></p>
+  </dialog>
+  <dialog id="check" aria-labelledby="check-title">
+    <form method="dialog">
+      <h2 id="check-title">One quick check</h2>
+      <label for="answer" id="question"></label>
+      <input id="answer" inputmode="numeric" maxlength="2" autocomplete="off" required pattern="[0-9]{1,2}">
+      <button class="primary" value="confirm">Continue</button>
+      <button class="subtle" value="cancel" formnovalidate>Cancel</button>
+    </form>
+  </dialog>
+</body>
+</html>

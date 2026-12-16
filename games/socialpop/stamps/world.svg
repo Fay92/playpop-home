@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="246" viewBox="0 0 300 246">
+  <defs>
+    <linearGradient id="dawn" x2="0" y2="1">
+      <stop stop-color="#93d7fa"/><stop offset=".55" stop-color="#ffe1d7"/><stop offset="1" stop-color="#fff3ab"/>
+    </linearGradient>
+    <linearGradient id="sea" x2="0" y2="1"><stop stop-color="#ace7ef"/><stop offset="1" stop-color="#69badc"/></linearGradient>
+  </defs>
+  <path fill="url(#dawn)" d="M0 0H300V246H0Z"/>
+  <circle cx="222" cy="124" r="46" fill="#fff8c6"/>
+  <path fill="#fff" opacity=".65" d="M0 94V66Q22 52 35 73Q55 64 66 87L107 94ZM300 65H208Q223 55 237 55Q246 37 259 43Q272 13 300 26Z"/>
+  <path fill="#b6a6da" d="M0 160L42 129L127 171L166 157L195 171L262 128L300 138V209H0Z"/>
+  <path fill="#818fc4" d="M0 127L49 165L137 188L252 160L300 122V209H0Z"/>
+  <path fill="url(#sea)" d="M0 183H300V246H0Z"/>
+  <path fill="#fff" opacity=".7" d="M107 199l86 -4 -16 5ZM116 210l97 -6 -36 7ZM104 218l58 -3 -5 5Z"/>
+  <path fill="#395897" d="M0 157L62 201L99 213L31 222L87 246H0ZM300 146L279 171L224 205L270 213L187 246H300Z"/>
+</svg>

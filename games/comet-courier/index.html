@@ -3,25 +3,32 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#78b7d8">
+  <meta name="theme-color" content="#82c5e9">
   <title>Comet Courier — Downhill Runner</title>
-  <meta name="description" content="Roll a swirl candy down three grassy lanes. Dodge trees, hay bales, rocks, logs and fences as you outrun the crew.">
+  <meta name="description" content="Roll a swirl candy down a grassy hillside in 3D. Dodge obstacles and stay ahead of the runners.">
   <meta property="og:title" content="Comet Courier">
-  <meta property="og:description" content="Brake, boost and outrun the crew down rolling grassy hills.">
+  <meta property="og:description" content="Brake, boost and outrun the crew down an open grassy slope.">
   <link rel="icon" href="../../assets/favicon.webp" type="image/webp">
-  <link rel="stylesheet" href="../../assets/shared.css">
-  <link rel="stylesheet" href="./game.css">
-  <link rel="stylesheet" href="./site.css">
-  <link rel="stylesheet" href="../../assets/next-game.css?v=4">
-  <script type="module" src="./app.js?v=gaRounds1"></script>
-  <link rel="stylesheet" href="../../assets/measurement.css?v=1">
-  <script type="module" src="../../assets/measurement.js?v=gaRounds2"></script>
+  <link rel="stylesheet" href="../../assets/shared.css?v=ac0d892fdea8">
+  <link rel="stylesheet" href="./game.css?v=ac0d892fdea8">
+  <link rel="stylesheet" href="./site.css?v=ac0d892fdea8">
+  <link rel="stylesheet" href="../../assets/next-game.css?v=ac0d892fdea8">
+  <script src="../../assets/game-load.js?v=ac0d892fdea8"></script>
+  <script type="module" data-game-entry src="./app.js?v=ac0d892fdea8"></script>
+  <link rel="stylesheet" href="../../assets/measurement.css?v=ac0d892fdea8">
+  <script type="module" src="../../assets/measurement.js?v=ac0d892fdea8"></script>
 </head>
 <body>
-<a href="../../" class="pill pill-light game-home courier-home">PlayPop lobby</a>
+<a href="../../" class="pill pill-light game-home courier-home" aria-label="PlayPop lobby">PlayPop lobby</a>
 <main class="courier" data-comet-courier aria-label="Comet Courier">
   <div class="flight-deck">
-    <canvas tabindex="0" aria-label="Comet Courier. Use the left and right arrows to steer, down to brake, and Space to boost."></canvas>
+    <canvas tabindex="0" aria-label="Steer the pink roller with the left and right arrows. Up accelerates, Down brakes. You can also hold and drag in any direction."></canvas>
+    <div class="roller-guide" data-roller-guide aria-hidden="true" hidden>
+      <div class="roller-guide-keys"><kbd>←</kbd><kbd>→</kbd></div>
+      <div class="roller-guide-swipe">
+        <canvas data-guide-hand width="112" height="84"></canvas>
+      </div>
+    </div>
 
     <button type="button" class="pause" data-pause aria-label="Pause" hidden></button>
     <div class="hud" aria-label="Run status">
@@ -30,34 +37,32 @@
         <div class="hud-best"><span>Best </span><span data-best>0 m</span></div>
       </div>
       <div class="hud-cell hud-meters">
-        <label>Crew <meter data-gap min="0" max="40" value="29"></meter></label>
+        <label>Crew <meter data-gap min="0"></meter></label>
         <label>Boost <meter data-charge min="0" max="100" value="35"></meter></label>
       </div>
     </div>
 
     <div class="flight-overlay" data-overlay>
-      <aside id="next-game" class="playpop-next" lang="en" aria-labelledby="run-result" hidden>
-        <img src="./cover.webp" alt="" loading="lazy">
-        <strong class="next-logo">Play<span>Pop</span></strong>
-        <h2 id="run-result">Nice run!</h2>
-        <a class="next-lobby" href="../../" aria-label="Back to lobby">
-          <strong>Back to lobby</strong>
-          <small>Play again &amp; share in <span class="next-timer" role="timer">5s</span></small>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
-        </a>
-      </aside>
+      <aside id="next-game" class="playpop-next" lang="en" aria-label="Round result" hidden></aside>
       <div class="flight-dialog">
         <h1 data-overlay-title>Comet Courier</h1>
-        <p data-brief>Dodge obstacles and grab wrapped candy to recharge Boost.</p>
+        <p data-brief>You steer the pink roller. Dodge obstacles and grab wrapped candy to recharge Boost.</p>
+        <p class="steering-notes">Steer with <kbd>←</kbd> <kbd>→</kbd> or hold and drag on the course.</p>
         <div class="flight-actions">
           <button class="launch" type="button" data-start disabled>Loading game…</button>
         </div>
-        <p class="keyboard-notes"><kbd>←</kbd> <kbd>→</kbd> Steer <span></span><kbd>↓</kbd> Brake <span></span><kbd>Space</kbd> Boost</p>
-        <p class="touch-notes">Hold a direction to steer. Brake to turn tighter.</p>
+        <p class="keyboard-notes"><kbd>↑</kbd> Accelerate <span></span><kbd>↓</kbd> Brake <span></span><kbd>Space</kbd> Boost</p>
+        <p class="touch-notes">Drag sideways to steer, up to accelerate, or down to brake.</p>
         <noscript>Enable JavaScript to play Comet Courier.</noscript>
       </div>
     </div>
 
+    <div class="steer-guide" data-steer-guide hidden>
+      <span class="keyboard-notes">← → Steer · ↑ Accelerate · ↓ Brake</span>
+      <span class="touch-notes">Drag to steer · ↑ Faster · ↓ Brake</span>
+    </div>
+
+    <div class="drive-stick" data-drive-stick aria-hidden="true" hidden><span></span></div>
     <div class="touch-controls" data-controls hidden>
       <button type="button" data-control="left" aria-label="Left">←</button>
       <button type="button" data-control="right" aria-label="Right">→</button>
